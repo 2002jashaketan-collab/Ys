@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday pgl❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0d1b2a, #000);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: moveStars 100s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 5000px; }
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 { font-size: 3rem; margin-bottom: 20px; color: red; }
+
+    p { font-size: 1.2rem; margin-bottom: 30px; }
+
+    .buttons { display: flex; gap: 15px; }
+
+    .btn {
+      padding: 12px 25px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-surprise { background: #ff6b81; color: white; }
+    .btn-cake { background: #fbc531; }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      text-align: center;
+    }
+
+    .overlay h1 {
+      color:#ff4d6d;
+      font-size: 1.3rem;
+      line-height: 1.8;
+      max-width: 90%;
+      margin: 0 auto;
+    }
+
+    .line {
+      opacity:0;
+      animation: fadeLine 0.8s forwards;
+    }
+
+    @keyframes fadeLine {
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    .balloon {
+      position: fixed;
+      bottom: -120px;
+      width: 50px;
+      height: 65px;
+      border-radius: 50%;
+      cursor: pointer;
+      animation: floatUp linear infinite;
+      z-index: 999;
+    }
+
+    .red { background:red; }
+    .blue { background:blue; }
+
+    @keyframes floatUp {
+      to { transform: translateY(-120vh); }
+    }
+
+    .pop {
+      position: fixed;
+      font-size: 40px;
+      animation: popAnim 0.6s forwards;
+    }
+
+    @keyframes popAnim {
+      to { opacity: 0; transform: scale(2); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<header>
+  <h1>🎉 Happy Birthday pgl❤️ 🎂</h1>
+  <p>Beautiful starry night for you ✨</p>
+
+  <div class="buttons">
+    <button class="btn btn-surprise" onclick="openSurprise()">🎁 Surprise</button>
+    <button class="btn btn-cake" onclick="openCake()">🎂 Cake</button>
+  </div>
+</header>
+
+<div class="overlay" id="surpriseBox" onclick="closeSurprise()">
+  <h1 id="secretText"></h1>
+</div>
+
+<div class="overlay" id="cakeBox" onclick="closeCake(event)">
+  <div>
+    <div id="cake" style="font-size:80px; transition: transform 0.3s;">🎂</div>
+    <p id="cakeText">Tap cake 🎂</p>
+  </div>
+</div>
+
+<script>
+  function openSurprise() {
+    const box = document.getElementById('surpriseBox');
+    const text = document.getElementById('secretText');
+
+    box.style.display = 'flex';
+    text.innerHTML = '';
+
+    const lines = [
+      'I LOVE YOU',
+      'SOOOOOOOOOOOOOOO ❤️',
+      'MUUUUUCCCCCCHHHHHHHH'
+    ];
+
+    lines.forEach((line, i) => {
+      const div = document.createElement('div');
+      div.className = 'line';
+      div.style.animationDelay = (i * 0.8) + 's';
+      div.textContent = line;
+      text.appendChild(div);
+    });
+  }
+
+  function closeSurprise() {
+    document.getElementById('surpriseBox').style.display = 'none';
+  }
+
+  function openCake() {
+    document.getElementById('cakeBox').style.display = 'flex';
+    document.getElementById('cakeText').textContent = 'Tap cake to cut 🎂';
+  }
+
+  function closeCake(e) {
+    if (e.target.id === 'cakeBox') {
+      document.getElementById('cakeBox').style.display = 'none';
+    }
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target.id === 'cake') {
+      const cake = e.target;
+      cake.style.transform = 'scale(0.9) rotate(-5deg)';
+      setTimeout(() => {
+        cake.style.transform = 'scale(1)';
+      }, 300);
+      document.getElementById('cakeText').textContent = 'Cake cut! 🎉 Happy Birthday 💖';
+    }
+  });
+
+  function createBalloon() {
+    const b = document.createElement('div');
+    const isRed = Math.random() > 0.5;
+
+    b.className = 'balloon ' + (isRed ? 'red' : 'blue');
+    b.style.left = Math.random()*100 + 'vw';
+    b.style.animationDuration = (5 + Math.random()*5) + 's';
+
+    b.onclick = () => popBalloon(b, isRed);
+    b.ontouchstart = (e) => { e.preventDefault(); popBalloon(b, isRed); };
+
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),10000);
+  }
+
+  function popBalloon(b, isRed) {
+    const rect = b.getBoundingClientRect();
+
+    const emoji = document.createElement('div');
+    emoji.textContent = isRed ? '😘' : '❤️';
+    emoji.className = 'pop';
+    emoji.style.left = rect.left + 'px';
+    emoji.style.top = rect.top + 'px';
+    emoji.style.zIndex = '10000';
+
+    document.body.appendChild(emoji);
+
+    if (Math.random() < 0.3) {
+      const msg = document.createElement('div');
+      msg.textContent = 'I love you mo chhua❤️';
+      msg.style.position = 'fixed';
+      msg.style.left = rect.left + 'px';
+      msg.style.top = (rect.top - 30) + 'px';
+      msg.style.color = '#ff4d6d';
+      msg.style.fontWeight = '600';
+      msg.style.zIndex = '10000';
+      msg.style.animation = 'fadeUp 1.5s ease forwards';
+
+      document.body.appendChild(msg);
+      setTimeout(()=>msg.remove(),1500);
+    }
+
+    b.remove();
+    setTimeout(()=>emoji.remove(),800);
+  }
+
+  const style2 = document.createElement('style');
+  style2.innerHTML = `
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      50% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+  `;
+  document.head.appendChild(style2);
+
+  setInterval(createBalloon, 800);
+</script>
+
+</body>
+</html>
